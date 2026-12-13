@@ -1,0 +1,79 @@
+[package]
+name = "itu-rf"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+description = "Radio propagation and radio-noise models from the ITU-R P-series Recommendations: gaseous attenuation (P.676-13), rain attenuation (P.838-3), radio noise (P.372-16), diffraction (P.526-16), reference atmospheres (P.835-7) and the radio refractive index (P.453-14)."
+repository = "https://github.com/realoptimistic/itu-rf"
+readme = "README.md"
+keywords = ["itu", "propagation", "radio", "attenuation", "rf"]
+categories = ["science", "aerospace"]
+# An allowlist, so that a stray file at the top level, such as a user-supplied
+# ITU data file, cannot ship. docs/, benches/ and the CI configuration stay in
+# the repository. Under src/, cargo packages every file it finds, whether git
+# ignores it or not, so keep only source there.
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-APACHE", "/LICENSE-MIT", "/NOTICE"]
+
+[dependencies]
+# Pinned to 0.36 for the initial release. `uom` is at 0.38; the bump is a
+# separate, separately-verified change because it moves types that appear in
+# this crate's public API.
+uom = { version = "0.36", default-features = false, features = ["f64", "si", "std"] }
+
+[dev-dependencies]
+approx = "0.5"
+# 0.8 needs Rust 1.86, above this crate's MSRV. Default features off: they add
+# plotters and rayon, which the benches don't need.
+criterion = { version = "0.7", default-features = false, features = ["cargo_bench_support"] }
+
+[lib]
+# The unit tests' harness would reject criterion's flags, so that
+# `cargo bench -- --save-baseline before` fails. Only benches/ holds benchmarks.
+bench = false
+
+[[bench]]
+name = "p526"
+harness = false
+
+[[bench]]
+name = "p676"
+harness = false
+
+[[bench]]
+name = "p838"
+harness = false
+
+[features]
+default = []
+
+# Enables the ITU-R P.676-13 Annex 2 slant-path method, which needs the Part 1
+# oxygen equivalent-height coefficient data file. P.676-13 Annex 2 § 1.1 calls
+# that file "an integral part of this Recommendation", and no part of the
+# Recommendation may be reproduced without written permission of the ITU -- so
+# it is NOT shipped with this crate.
+#
+# The parser is this crate's own code and builds with the feature on; you supply
+# the data. Obtain `R11010000020001TXTM.txt` from the ITU, at the address that
+# P.676-13 Annex 2 § 1.1 gives for the data files,
+# https://www.itu.int/oth/R1101000002/en, and pass it to
+# `p676::ClearAirAtmosphere::with_annex2_data`.
+#
+# Without this feature the Annex 1 line-by-line specific attenuations,
+# horizontal path integration and the Annex 1 § 2.2 layered slant path
+# (`p676::LayeredAtmosphere`) are complete and need no external data; the
+# single-layer model's slant paths require an explicit equivalent height via
+# `p676::ClearAirAtmosphere::with_oxygen_equivalent_height`.
+p676-annex2 = []
+
+[package.metadata.docs.rs]
+# Document the feature-gated Annex 2 API too; src/lib.rs labels each gated item
+# with the feature it needs.
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints.rust]
+missing_docs = "deny"
+
+[lints.rustdoc]
+broken_intra_doc_links = "deny"

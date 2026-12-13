@@ -1,0 +1,12 @@
+/target
+**/*.rs.bk
+*.profraw
+.DS_Store
+/.idea
+/.vscode
+
+# ITU data files you supply yourself; never committed or redistributed. See NOTICE.
+/itu-data/
+# The P.676-13 Annex 2 Part 1 and Part 2 files, in whichever directory a copy
+# lands.
+R1101000002000?TXTM.txt

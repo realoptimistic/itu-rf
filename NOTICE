@@ -1,0 +1,116 @@
+itu-rf
+Copyright (c) 2026 Philipp Demler
+
+This product includes software developed independently by the copyright
+holder above, licensed under either of Apache License, Version 2.0 or the
+MIT licence, at your option. See LICENSE-APACHE and LICENSE-MIT.
+
+================================================================================
+ITU-R ATTRIBUTION AND SCOPE OF THIS LICENCE
+================================================================================
+
+This crate is an INDEPENDENT IMPLEMENTATION of methods published in
+Recommendations of the ITU Radiocommunication Sector (ITU-R). It is NOT
+affiliated with, endorsed by, approved by, or in any way an official product
+of the International Telecommunication Union.
+
+The ITU-R Recommendations are the authoritative source. Where this
+implementation and a Recommendation disagree, the Recommendation is correct
+and this crate has a bug. Obtain the Recommendations from https://www.itu.int/.
+
+Recommendations implemented, by revision:
+
+  ITU-R P.676-13 (08/2022)  Attenuation by atmospheric gases and related effects
+  ITU-R P.838-3  (03/2005)  Specific attenuation model for rain for use in
+                            prediction methods
+  ITU-R P.372-16 (08/2022)  Radio noise
+  ITU-R P.526-16 (11/2025)  Propagation by diffraction
+  ITU-R P.835-7  (08/2024)  Reference atmospheres
+  ITU-R P.453-14 (08/2019)  The radio refractive index: its formula and
+                            refractivity data
+
+Later revisions of these Recommendations exist or may be published; this crate
+tracks the revisions listed above and no others.
+
+--------------------------------------------------------------------------------
+What the MIT/Apache-2.0 grant covers, and what it does not
+--------------------------------------------------------------------------------
+
+The licence grant above covers the copyright holder's own expression: the Rust
+source, the API design, the tests, the benchmarks and the documentation.
+
+It does NOT purport to license any material in which the ITU holds copyright.
+The copyright holder has no authority to grant rights in ITU material and does
+not attempt to do so.
+
+ITU-R Recommendations are copyrighted ITU publications. Those listed above,
+P.838-3 (03/2005) excepted, carry the notice: "All rights reserved. No part of
+this publication may be reproduced, by any means whatsoever, without written
+permission of ITU." P.838-3 prints no notice of its own; it is an ITU
+publication like the others.
+
+--------------------------------------------------------------------------------
+ITU-derived numerical constants embedded in this crate
+--------------------------------------------------------------------------------
+
+The following files reproduce tables printed in the Recommendations named.
+Each carries an attribution note where the table appears:
+
+  src/p676/data.rs   P.676-13 Annex 1 Tables 1 and 2 -- oxygen (44) and
+                     water-vapour (35) spectroscopic line parameters
+  src/p676/mod.rs    P.676-13 Annex 2 Table 4 -- water-vapour equivalent-height
+                     coefficients (3 rows)
+  src/p838/data.rs   P.838-3 Tables 1-4 -- k and alpha regression coefficients
+  src/p838/mod.rs    P.838-3 Table 5 -- k and alpha values at given
+                     frequencies, rows quoted in the tests as reference values
+  src/p372/man_made_noise.rs
+                     P.372-16 Section 6.1 Tables 1-2 -- man-made noise
+                     coefficients and decile deviations
+
+These are measured physical constants, small fitted-coefficient sets and
+values evaluated from them, reproduced for the sole purpose of implementing and
+testing the Recommendations, with attribution. They are not offered for any
+other use, and no claim of ownership over them is made.
+
+The design notes under docs/ in the source repository quote some of these
+tables, whole or in part. Each note opens with an ITU-R attribution block that
+refers to this file. The notes are not included in the published crate package.
+
+Constants that appear in the Recommendations' equations rather than in their
+tables are not listed here; they are cited in the source's doc-comments, by
+Recommendation, revision and equation.
+
+--------------------------------------------------------------------------------
+ITU digital data products: NOT redistributed by this crate
+--------------------------------------------------------------------------------
+
+Some Recommendations take coefficients or maps from data files that the ITU
+distributes separately. P.676-13 Annex 2 § 1.1 calls its Part 1 data file "an
+integral part of this Recommendation", and the notice quoted above allows no
+part of the Recommendation to be reproduced without written permission of ITU.
+
+This crate therefore does NOT redistribute any such product. Specifically, the
+P.676-13 Annex 2 Part 1 oxygen equivalent-height coefficient table (the data
+file R11010000020001TXTM.txt, 700 rows, for which P.676-13 Annex 2 § 1.1 gives
+the address https://www.itu.int/oth/R1101000002/en) is NOT included in this
+source tree, in any release artefact, or in any published crate version.
+
+The parser that reads the file is this crate's own code, available behind the
+OPTIONAL `p676-annex2` feature; the user obtains the file from the ITU. Without
+the file, a slant path through the single-layer P.676-13 model needs an oxygen
+equivalent height from the caller. No other part of the crate reads an ITU data
+file.
+
+--------------------------------------------------------------------------------
+No claim of conformance
+--------------------------------------------------------------------------------
+
+The tests are NOT the official ITU-R Study Group 3 validation examples, and
+this crate has not been submitted to, reviewed by, or validated by the ITU.
+README.md lists the values printed in the Recommendations that the tests
+compare results with.
+
+Nothing here is "ITU-compliant", "ITU-conformant", "ITU-certified" or
+"validated against ITU-R". It is an implementation, offered as-is, without any
+warranty of any kind -- including, expressly, any warranty that results
+obtained from it will conform to the associated Recommendation.
